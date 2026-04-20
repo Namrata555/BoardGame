@@ -16,6 +16,7 @@ public class TicTacToe {
     }
 
     static void printBoard() {
+        System.out.println("Tic Tac Toe Board:");
         System.out.println("-------------");
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
