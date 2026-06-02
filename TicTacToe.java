@@ -1,29 +1,35 @@
+import java.util.Random;
+
 public class TicTacToe {
 
-    static char[][] board = new char[3][3];
+    static char playerSymbol;
+    static char computerSymbol;
+    static char currentPlayer;
 
     public static void main(String[] args) {
-        initializeBoard();
-        printBoard();
+        tossAndAssignSymbols();
+        displayTossResult();
     }
 
-    static void initializeBoard() {
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                board[row][col] = '-';
-            }
+    static void tossAndAssignSymbols() {
+        Random random = new Random();
+
+        int toss = random.nextInt(2);
+
+        if (toss == 0) {
+            playerSymbol = 'X';
+            computerSymbol = 'O';
+            currentPlayer = playerSymbol;
+        } else {
+            playerSymbol = 'O';
+            computerSymbol = 'X';
+            currentPlayer = computerSymbol;
         }
     }
 
-    static void printBoard() {
-        System.out.println("Tic Tac Toe Board:");
-        System.out.println("-------------");
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                System.out.print("| " + board[row][col] + " ");
-            }
-            System.out.println("|");
-            System.out.println("-------------");
-        }
+    static void displayTossResult() {
+        System.out.println("Player Symbol : " + playerSymbol);
+        System.out.println("Computer Symbol : " + computerSymbol);
+        System.out.println("First Turn : " + currentPlayer);
     }
 }
